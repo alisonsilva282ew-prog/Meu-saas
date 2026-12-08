@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PROJECT SAAS</title>
+<meta name="claude:search" content="Interface de uma plataforma SaaS em português para freelancers e agências que criam sites. Inclui landing page com planos, painel, radar de empresas com mapa a conectar, construtor de sites com IA, clientes, projetos, sites e configurações. Tema escuro preto e roxo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>window.APP_CONFIG={SUPABASE_URL:"https://dswvccswdgcazfkzmmiv.supabase.co",SUPABASE_ANON_KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzd3ZjY3N3ZGdjYXpma3ptbWl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2OTQxNTQsImV4cCI6MjExMjI3MDE1NH0.2zuHeuVer7zS9MDZQPg7o2xkxd6r5Ziu1MYDQwMChc0"}; // preencha com a URL e a chave anon do seu projeto</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#09090F;--s1:#12121c;--s2:#181824;--line:#262636;--tx:#f4f4f8;--mut:#9a9ab0;--p:#7C3AED;--p2:#9333EA;--pl:#A78BFA;--ok:#4ade80;--warn:#fbbf24;--r:12px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="dark"]){color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--s2);cursor:pointer;font-weight:600;min-height:44px}
+.btn.pri{background:var(--p);border-color:var(--p);color:#fff}
+.btn.pri:hover{background:var(--p2)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.mut{color:var(--mut)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--s2);border:1px solid var(--line);color:var(--pl)}
+.tag.ok{color:var(--ok)}.tag.w{color:var(--warn)}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:var(--mut)}
+input,select,textarea{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+.fld{margin-bottom:14px}
+/* public */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(9,9,15,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--p);box-shadow:0 0 18px rgba(124,58,237,.55)}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(32px,6vw,54px);max-width:16ch;font-weight:800}
+.hero p{max-width:52ch;font-size:17px;color:var(--mut);margin:18px 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.sec{padding:44px 0}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.plan.hl{border-color:var(--p);box-shadow:0 0 0 1px var(--p),0 0 40px rgba(124,58,237,.18)}
+.price{font-size:34px;font-weight:800;margin:10px 0 2px}
+.plan ul{padding-left:18px;margin:14px 0;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px;margin-top:30px}
+footer a{margin-right:16px}
+.auth{max-width:400px;margin:48px auto;padding:0 20px}
+/* app */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.side .logo{padding:4px 10px 18px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mut);font-weight:600;min-height:44px}
+.nav a:hover{background:var(--s1)}
+.nav a.on{background:var(--s2);color:var(--tx);box-shadow:inset 3px 0 0 var(--p)}
+.nav svg,.bn svg{width:18px;height:18px;flex:none}
+.main{padding:24px;min-width:0;padding-bottom:40px}
+.main h1{font-size:26px;margin-bottom:4px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi b{display:block;font-size:26px;color:var(--pl)}
+.empty{text-align:center;padding:36px 18px;color:var(--mut)}
+.empty b{display:block;color:var(--tx);margin-bottom:4px}
+.bn{display:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar>*{flex:1 1 150px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--mut);font-weight:600;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--p);color:#fff}
+.map{height:340px;border-radius:var(--r);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut);background:var(--s1)}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:150px}
+.col h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+.split{display:grid;grid-template-columns:360px 1fr;gap:16px}
+.prev{min-height:420px;display:grid;place-items:center;text-align:center;color:var(--mut)}
+.note{font-size:13px;color:var(--warn);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+@media(max-width:820px){
+.app{display:block}.side{display:none}
+.main{padding:16px 16px 84px}
+.bn{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--s1);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:6;overflow-x:auto}
+.bn a{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:6px 2px;font-weight:600;min-height:48px}
+.bn a.on{color:var(--pl)}
+.split{grid-template-columns:1fr}
+.hero{padding-top:40px}
+}
+dialog{background:var(--s1);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:20px;width:min(440px,92vw)}dialog::backdrop{background:rgba(0,0,0,.65)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const BRAND={name:"PROJECT SAAS"}; // troque a marca apenas aqui
+const ic={
+ dash:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
+ radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',
+ build:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
+ proj:'<rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="11" rx="1.5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ cfg:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const logo=`<a class="logo" href="#home"><span class="mark"></span><span data-brand></span></a>`;
+const nav=[["dashboard","Painel","dash"],["radar","Radar","radar"],["construtor","Construtor","build"],["clientes","Clientes","users"],["projetos","Projetos","proj"],["sites","Sites","globe"],["configuracoes","Conta","cfg"]];
+const empty=(t,d,a)=>`<div class="empty"><b>${t}</b>${d}${a?`<div style="margin-top:14px">${a}</div>`:""}</div>`;
+const head=(t,d,a="")=>`<div class="head"><div><h1>${t}</h1><div class="mut">${d}</div></div>${a}</div>`;
+const states=["Novo","Em negociação","Em desenvolvimento","Aguardando aprovação","Concluído"];
+const plans=[
+ ["Start","30",["Painel de gestão","Radar com recursos básicos","Pesquisa por região","Cadastro de clientes","Criação de sites com recursos limitados","Suporte básico"],0],
+ ["Pro","90",["Tudo do Start","Mais pesquisas, projetos e sites ativos","Personalização avançada","Ferramentas de SEO","Relatórios básicos"],1],
+ ["Premium","130",["Tudo do Pro","Limites superiores de uso","Mais sites publicados","Relatórios completos","Suporte prioritário"],0]];
+const pub=b=>`<header class="top"><div class="wrap">${logo}<div class="row" style="gap:8px"><a class="btn sm" href="#login">Entrar</a><a class="btn sm pri" href="#cadastro">Criar conta</a></div></div></header>${b}
+<footer><div class="wrap"><div style="margin-bottom:10px"><a href="#home">Privacidade</a><a href="#home">Termos de uso</a><a href="#home">Cookies</a><a href="#home">Cancelamento e reembolso</a></div>Documentos legais e dados da empresa (CNPJ, endereço, contato) a preencher antes do lançamento. <span data-brand></span> © 2026</div></footer>`;
+const V={};
+V.home=()=>pub(`<section class="wrap hero"><h1>Encontre empresas que precisam de presença digital.</h1><p>Pesquise empresas por região, crie sites profissionais com apoio de IA e acompanhe clientes e projetos em um só lugar.</p><div class="row"><a class="btn pri" href="#cadastro">Começar agora</a><a class="btn" href="#precos">Ver planos</a></div></section>
+<section class="wrap sec"><h2>O que você faz na plataforma</h2><p class="mut">Três áreas, um fluxo de trabalho.</p><div class="grid g3" style="margin-top:18px">
+<div class="card"><h3>Radar de empresas</h3><p class="mut">Busque por cidade e segmento. Cada resultado mostra a fonte e a data da última verificação. A situação aparece como site localizado, site não localizado ou verificação pendente.</p></div>
+<div class="card"><h3>Construtor de sites</h3><p class="mut">Descreva o negócio e receba uma estrutura de site para revisar e ajustar. Nada é publicado sem a sua aprovação.</p></div>
+<div class="card"><h3>Gestão comercial</h3><p class="mut">Cadastre clientes, acompanhe projetos por etapa e registre cada atendimento.</p></div></div></section>
+<section class="wrap sec" id="precos"><h2>Planos</h2><p class="mut">Cobrança mensal em reais. Cancele quando quiser, pela sua conta.</p><div class="grid g3" style="margin-top:18px">${plans.map(p=>`<div class="card plan ${p[3]?"hl":""}"><h3>${p[0]}</h3><div class="price">R$ ${p[1]}<span class="mut" style="font-size:15px;font-weight:500">/mês</span></div><ul>${p[2].map(i=>`<li>${i}</li>`).join("")}</ul><a class="btn ${p[3]?"pri":""}" style="width:100%" href="#cadastro">Assinar ${p[0]}</a></div>`).join("")}</div><p class="mut" style="font-size:13px;margin-top:12px">Os limites numéricos de cada plano serão publicados aqui quando forem definidos.</p></section>
+<section class="wrap sec"><h2>Perguntas frequentes</h2><details><summary>De onde vêm os dados das empresas?</summary><p>De fontes identificadas em cada registro, com data de verificação. O radar só fica ativo depois que uma fonte de dados é conectada.</p></details><details><summary>A plataforma garante que uma empresa não tem site?</summary><p>Não. Usamos a classificação “site não localizado”, que indica que a busca não encontrou um site oficial na data informada.</p></details><details><summary>A IA publica o site sozinha?</summary><p>Não. O texto gerado precisa de revisão e aprovação sua antes de ir ao ar.</p></details><details><summary>Posso cancelar?</summary><p>Sim, a qualquer momento nas configurações da conta.</p></details></section>`);
+const shell=(id,body)=>`<div class="app"><aside class="side">${logo}<nav class="nav" aria-label="Principal">${nav.map(n=>`<a href="#${n[0]}" class="${n[0]==id?"on":""}">${svg(n[2])}${n[1]}</a>`).join("")}</nav><button class="btn sm" style="margin-top:auto" onclick="out()">Sair</button></aside><main class="main">${body}</main></div><nav class="bn" aria-label="Principal">${nav.map(n=>`<a href="#${n[0]}" class="${n[0]==id?"on":""}">${svg(n[2])}${n[1]}</a>`).join("")}</nav>`;
+V.radar=()=>shell("radar",head("Radar de empresas","Encontre empresas por região e segmento.")+`<div class="note">Nenhuma fonte de dados conectada. A pesquisa fica disponível quando uma fonte for configurada no servidor.</div><fieldset class="bar" disabled style="border:0;padding:0;min-width:0"><input aria-label="Buscar" placeholder="Nome ou palavra-chave" style="flex:2 1 220px"><select aria-label="Estado"><option>Estado</option><option>SP</option><option>RJ</option><option>MG</option></select><select aria-label="Cidade"><option>Cidade</option></select><select aria-label="Segmento"><option>Segmento</option><option>Restaurantes</option><option>Barbearias</option><option>Clínicas</option><option>Oficinas</option></select><select aria-label="Presença digital"><option>Presença digital</option><option>Site localizado</option><option>Site não localizado</option><option>Verificação pendente</option></select></fieldset><div class="seg" role="group" aria-label="Visualização" style="margin-bottom:14px"><button aria-pressed="false" id="bl" onclick="tg('l')">Lista</button><button aria-pressed="true" id="bm" onclick="tg('m')">Mapa</button></div><div id="pm"><div class="map" id="map"><div><b style="color:var(--tx)">Mapa ainda não conectado</b><br>Área reservada para o MapLibre com tiles do OpenStreetMap.</div></div></div><div id="pl" hidden>${empty("Nenhuma empresa para mostrar","Cada card exibirá endereço, contato comercial, fonte, data de verificação e o botão Salvar oportunidade.")}</div><div class="row" style="margin-top:14px"><span class="tag ok">Site localizado</span><span class="tag w">Site não localizado</span><span class="tag">Verificação pendente</span></div>`);
+V.construtor=()=>shell("construtor",head("Construtor de sites","Descreva o negócio e revise a estrutura gerada.")+`<div class="note">Integração de IA não ativada. A chave do provedor ficará somente no servidor. A IA não pode inventar endereços, preços, avaliações ou contatos.</div><div class="split"><form class="card" onsubmit="event.preventDefault()"><div class="fld"><label for="sg">Segmento</label><select id="sg"><option>Restaurante</option><option>Barbearia</option><option>Salão de beleza</option><option>Clínica</option><option>Oficina</option><option>Loja</option><option>Prestador de serviços</option></select></div><div class="fld"><label for="nm">Nome comercial</label><input id="nm"></div><div class="fld"><label for="ds">Descrição do negócio</label><textarea id="ds"></textarea></div><div class="fld"><label for="sv">Serviços</label><textarea id="sv"></textarea></div><div class="fld"><label for="cr">Cores e estilo</label><input id="cr" placeholder="Ex.: tons de verde, visual limpo"></div><div class="fld"><label for="ct">Telefone ou WhatsApp (informado por você)</label><input id="ct" type="tel"></div><button class="btn pri" style="width:100%" disabled>Gerar site (IA não ativada)</button></form><div class="card prev"><div><b style="color:var(--tx)">Prévia do site</b><br>A prévia aparece aqui após a geração.<br><br><span class="tag">Estado: aguardando instrução</span></div></div></div>`);
+V.sites=()=>shell("sites",head("Sites","Sites criados e publicados.",`<a class="btn pri" href="#construtor">Criar site</a>`)+`<div class="card">${empty("Nenhum site criado","Use o construtor para gerar a estrutura do primeiro site. Você revisa tudo antes de publicar.",`<a class="btn pri" href="#construtor">Abrir construtor</a>`)}</div>`);
+function tg(m){const l=m=="l";pl.hidden=!l;pm.hidden=l;bl.setAttribute("aria-pressed",l);bm.setAttribute("aria-pressed",!l)}
+/* ===== Supabase (somente chave anon pública; segredos ficam no servidor) ===== */
+const CFG=window.APP_CONFIG||{},ok=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase);
+const sb=ok?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+let S=null,WS=null,ready=false,CL=[],PR=[];
+const H={},A={},ACTIVE=["Em negociação","Em desenvolvimento","Aguardando aprovação"],PRIV=[...nav.map(n=>n[0]),"novasenha"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const v=()=>document.getElementById("v"),ld='<div class="empty">Carregando…</div>';
+const nice=e=>/fetch|network/i.test(e?.message||"")?"Sem conexão com o servidor. Verifique a internet e tente de novo.":(e?.message||"Erro inesperado.");
+const vemail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const msg=(t,bad)=>{document.querySelectorAll("[data-m]").forEach(x=>x.remove());const d=document.createElement("div");d.dataset.m=1;d.className="note";d.setAttribute("role",bad?"alert":"status");if(!bad)d.style.cssText="color:var(--ok);background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.25)";d.textContent=t;(document.querySelector("dialog[open]")||document.querySelector(".main,.auth"))?.prepend(d);d.scrollIntoView({block:"nearest"});if(!bad)setTimeout(()=>d.remove(),6000)};
+const fail=x=>{v().innerHTML=empty("Não foi possível carregar",esc(nice(x)),'<button class="btn" onclick="go()">Tentar de novo</button>')};
+async function ws(){if(WS)return WS;const{data,error}=await sb.from("workspace_members").select("workspace_id").limit(1).maybeSingle();if(error||!data)throw error||new Error("Workspace não encontrado para esta conta.");return WS=data.workspace_id}
+async function run(p){const{error}=await p;if(error){msg(nice(error),1);return false}return true}
+function log(a,e,id){ws().then(w=>sb.from("activity_logs").insert({workspace_id:w,action:a,entity:e,entity_id:id||null})).then(r=>r&&r.error&&console.error(r.error))}
+function modal(t,b){let d=document.getElementById("dg");if(!d){d=document.createElement("dialog");d.id="dg";document.body.append(d)}d.innerHTML=`<h2 style="font-size:20px;margin-bottom:14px">${t}</h2>${b}`;d.showModal();return d}
+const btns=l=>`<div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="dg.close()">Cancelar</button><button class="btn pri">${l}</button></div>`;
+function ask(t,p,fn){const d=modal(t,`<p class="mut">${p}</p><div class="row" style="justify-content:flex-end"><button class="btn" onclick="dg.close()">Cancelar</button><button class="btn pri" id="okb">Excluir</button></div>`);d.querySelector("#okb").onclick=async e=>{e.target.disabled=true;await fn();e.target.disabled=false}}
+const fld=(id,l,val,x="")=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" name="${id}" value="${esc(val)}" ${x}></div>`;
+const ta=(id,l,val)=>`<div class="fld"><label for="${id}">${l}</label><textarea id="${id}" name="${id}" maxlength="1000">${esc(val)}</textarea></div>`;
+const brl=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),dt=s=>new Date(s+"T00:00").toLocaleDateString("pt-BR");
+const nul=x=>(x||"").trim()||null;
+async function out(){await sb.auth.signOut();location.hash="home"}
+
+/* ===== Autenticação ===== */
+const em='<div class="fld"><label for="e">E-mail</label><input id="e" name="e" type="email" autocomplete="email" required></div>';
+const pw=(l,ac)=>`<div class="fld"><label for="s">${l}</label><input id="s" name="s" type="password" autocomplete="${ac}" minlength="8" required></div>`;
+const af=(id,t,f,alt)=>pub(`<div class="auth"><h1 style="font-size:26px;margin-bottom:18px">${t}</h1><form id="${id}" novalidate>${f}<button class="btn pri" style="width:100%">${t}</button></form><p class="mut" style="margin-top:14px">${alt}</p></div>`);
+V.login=()=>af("fl","Entrar",em+pw("Senha","current-password"),'<a href="#recuperar" style="color:var(--pl)">Esqueci a senha</a><br>Não tem conta? <a href="#cadastro" style="color:var(--pl)">Criar conta</a>');
+V.cadastro=()=>af("fc","Criar conta",'<div class="fld"><label for="n">Nome</label><input id="n" name="n" autocomplete="name" maxlength="120" required></div>'+em+pw("Senha (mínimo 8 caracteres)","new-password")+'<div class="fld"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="t" style="width:20px;min-height:20px;margin-top:2px"> Li e aceito os Termos de uso e a Política de privacidade.</label></div>','Já tem conta? <a href="#login" style="color:var(--pl)">Entrar</a>');
+V.recuperar=()=>af("fr","Recuperar senha",'<p class="mut">Informe seu e-mail para receber o link de redefinição.</p>'+em,'<a href="#login" style="color:var(--pl)">Voltar ao login</a>');
+V.novasenha=()=>af("fn","Definir nova senha",pw("Nova senha (mínimo 8 caracteres)","new-password"),"");
+H.fl=async(f,d)=>{if(!vemail(d.get("e").trim()))return msg("Digite um e-mail válido.",1);if(!d.get("s"))return msg("Digite sua senha.",1);const{data,error}=await sb.auth.signInWithPassword({email:d.get("e").trim(),password:d.get("s")});if(error)return msg(/invalid/i.test(error.message)?"E-mail ou senha incorretos.":/confirm/i.test(error.message)?"Confirme seu e-mail antes de entrar.":nice(error),1);S=data.session;location.hash="dashboard"};
+H.fc=async(f,d)=>{if(!d.get("n").trim())return msg("Digite seu nome.",1);if(!vemail(d.get("e").trim()))return msg("Digite um e-mail válido.",1);if(d.get("s").length<8)return msg("A senha precisa ter pelo menos 8 caracteres.",1);if(!d.get("t"))return msg("Marque a caixa para aceitar os Termos de uso e a Política de privacidade.",1);const{data,error}=await sb.auth.signUp({email:d.get("e").trim(),password:d.get("s"),options:{data:{full_name:d.get("n").trim()},emailRedirectTo:location.origin+location.pathname}});if(error)return msg(nice(error),1);if(data.session){S=data.session;location.hash="dashboard"}else{f.reset();msg("Conta criada. Enviamos um e-mail de confirmação: abra o link para ativar o acesso.")}};
+H.fr=async(f,d)=>{if(!vemail(d.get("e").trim()))return msg("Digite um e-mail válido.",1);const{error}=await sb.auth.resetPasswordForEmail(d.get("e").trim(),{redirectTo:location.origin+location.pathname});if(error)return msg(nice(error),1);msg("Se o e-mail estiver cadastrado, você receberá o link de redefinição.")};
+H.fn=async(f,d)=>{if(d.get("s").length<8)return msg("A senha precisa ter pelo menos 8 caracteres.",1);const{error}=await sb.auth.updateUser({password:d.get("s")});if(error)return msg(nice(error),1);location.hash="dashboard"};
+
+/* ===== Painel ===== */
+V.dashboard=()=>shell("dashboard",head("Olá, "+esc((S?.user?.user_metadata?.full_name||"").split(" ")[0]||"bem-vindo"),"Veja como está seu trabalho hoje.",`<a class="btn pri" href="#radar">Buscar empresas</a>`)+`<div class="kpis">${["Oportunidades salvas","Clientes","Projetos em andamento","Sites criados"].map((k,i)=>`<div class="card kpi"><span class="mut">${k}</span><b id="k${i}">…</b></div>`).join("")}</div><div class="grid g3"><div class="card"><h3 style="margin-bottom:8px">Atividades recentes</h3><div id="v">${ld}</div></div><div class="card"><h3 style="margin-bottom:8px">Atalhos</h3><div class="grid"><a class="btn" href="#radar">Abrir radar</a><a class="btn" href="#construtor">Criar um site</a><a class="btn" href="#clientes">Cadastrar cliente</a></div></div></div>`);
+A.dashboard=async()=>{try{await ws();const c=t=>sb.from(t).select("id",{count:"exact",head:true});const r=await Promise.all([c("opportunities"),c("clients"),c("projects").in("status",ACTIVE),c("websites"),sb.from("activity_logs").select("action,created_at").order("created_at",{ascending:false}).limit(8)]);const e=r.find(x=>x.error);if(e)throw e.error;r.slice(0,4).forEach((x,i)=>document.getElementById("k"+i).textContent=x.count);const l=r[4].data;v().innerHTML=l.length?`<ul style="list-style:none;margin:0;padding:0">${l.map(a=>`<li style="padding:8px 0;border-bottom:1px solid var(--line)">${esc(a.action)}<div class="mut" style="font-size:12px">${new Date(a.created_at).toLocaleString("pt-BR")}</div></li>`).join("")}</ul>`:empty("Nenhuma atividade ainda","Suas ações aparecem aqui.")}catch(x){["k0","k1","k2","k3"].forEach(i=>document.getElementById(i).textContent="—");fail(x)}};
+
+/* ===== Clientes ===== */
+V.clientes=()=>shell("clientes",head("Clientes","Empresas e responsáveis que você atende.",`<button class="btn pri" onclick="cf()">Novo cliente</button>`)+`<input id="q" type="search" aria-label="Pesquisar clientes" placeholder="Pesquisar clientes" oninput="dc()" style="margin-bottom:14px"><div id="v">${ld}</div>`);
+A.clientes=async()=>{try{const{data,error}=await sb.from("clients").select("*").order("created_at",{ascending:false});if(error)throw error;CL=data;dc()}catch(x){fail(x)}};
+function dc(){const q=(document.getElementById("q")?.value||"").toLowerCase(),l=CL.filter(c=>[c.company,c.contact,c.email,c.phone].join(" ").toLowerCase().includes(q));v().innerHTML=!CL.length?empty("Nenhum cliente cadastrado","Cadastre o primeiro cliente para vincular projetos.",'<button class="btn pri" onclick="cf()">Novo cliente</button>'):!l.length?empty("Nenhum resultado","Tente outro termo de busca."):`<div class="grid g3">${l.map(c=>`<div class="card"><h3>${esc(c.company)}</h3><div class="mut" style="margin:6px 0 10px">${[c.contact,c.email,c.phone].filter(Boolean).map(esc).join("<br>")||"Sem contato informado"}</div>${c.notes?`<p style="font-size:14px">${esc(c.notes)}</p>`:""}<div class="row"><button class="btn sm" onclick="cf('${c.id}')">Editar</button><button class="btn sm" onclick="cdel('${c.id}')">Excluir</button></div></div>`).join("")}</div>`}
+function cf(id){const c=CL.find(x=>x.id==id)||{};modal(id?"Editar cliente":"Novo cliente",`<form id="fcl" novalidate><input type="hidden" name="id" value="${esc(c.id)}">${fld("company","Empresa *",c.company,'required maxlength="160"')}${fld("contact","Responsável",c.contact,'maxlength="120"')}${fld("email","E-mail",c.email,'type="email" maxlength="160"')}${fld("phone","Telefone",c.phone,'type="tel" maxlength="30"')}${ta("notes","Observações",c.notes)}${btns("Salvar")}</form>`)}
+H.fcl=async(f,d)=>{const id=d.get("id"),row={company:d.get("company").trim(),contact:nul(d.get("contact")),email:nul(d.get("email")),phone:nul(d.get("phone")),notes:nul(d.get("notes"))};if(!row.company)return msg("Informe o nome da empresa.",1);const w=await ws();if(await run(id?sb.from("clients").update(row).eq("id",id):sb.from("clients").insert({...row,workspace_id:w}))){log(id?"Cliente atualizado: "+row.company:"Cliente criado: "+row.company,"client",id);dg.close();msg(id?"Cliente atualizado.":"Cliente criado.");A.clientes()}};
+function cdel(id){ask("Excluir cliente","Os projetos vinculados serão mantidos, sem cliente.",async()=>{if(await run(sb.from("clients").delete().eq("id",id))){log("Cliente excluído","client",id);dg.close();msg("Cliente excluído.");A.clientes()}})}
+
+/* ===== Projetos ===== */
+V.projetos=()=>shell("projetos",head("Projetos","Acompanhe cada site por etapa.",`<button class="btn pri" onclick="pf()">Novo projeto</button>`)+`<div id="v">${ld}</div>`);
+A.projetos=async()=>{try{const[a,b]=await Promise.all([sb.from("clients").select("id,company").order("company"),sb.from("projects").select("*").order("created_at",{ascending:false})]);if(a.error||b.error)throw a.error||b.error;CL=a.data;PR=b.data;dp()}catch(x){fail(x)}};
+function dp(){v().innerHTML=`<div class="kan">${states.map(s=>{const l=PR.filter(p=>p.status==s);return`<div class="col"><h3>${s}<span class="mut">${l.length}</span></h3>${l.length?l.map(p=>{const c=CL.find(x=>x.id==p.client_id);return`<div class="card" style="padding:12px;margin-bottom:10px"><b>${esc(p.title)}</b><div class="mut" style="font-size:13px;margin:4px 0 8px">${esc(c?c.company:"Sem cliente")}${p.due_date?", prazo "+dt(p.due_date):""}${p.value!=null?", "+brl(p.value):""}</div><select aria-label="Alterar status de ${esc(p.title)}" onchange="ps('${p.id}',this.value)">${states.map(x=>`<option${x==p.status?" selected":""}>${x}</option>`).join("")}</select><div class="row" style="margin-top:8px"><button class="btn sm" onclick="pf('${p.id}')">Editar</button><button class="btn sm" onclick="pdel('${p.id}')">Excluir</button></div></div>`}).join(""):'<div class="mut" style="font-size:13px">Nenhum projeto</div>'}</div>`}).join("")}</div>`}
+function pf(id){const p=PR.find(x=>x.id==id)||{};modal(id?"Editar projeto":"Novo projeto",`<form id="fpr" novalidate><input type="hidden" name="id" value="${esc(p.id)}">${fld("title","Título *",p.title,'required maxlength="160"')}<div class="fld"><label for="client_id">Cliente</label><select id="client_id" name="client_id"><option value="">Sem cliente</option>${CL.map(c=>`<option value="${c.id}"${c.id==p.client_id?" selected":""}>${esc(c.company)}</option>`).join("")}</select></div><div class="fld"><label for="status">Status</label><select id="status" name="status">${states.map(x=>`<option${x==(p.status||"Novo")?" selected":""}>${x}</option>`).join("")}</select></div>${fld("value","Valor (R$)",p.value,'type="number" min="0" step="0.01"')}${fld("due_date","Prazo",p.due_date,'type="date"')}${ta("notes","Observações",p.notes)}${btns("Salvar")}</form>`)}
+H.fpr=async(f,d)=>{const id=d.get("id"),row={title:d.get("title").trim(),client_id:d.get("client_id")||null,status:d.get("status"),value:d.get("value")===""?null:Number(d.get("value")),due_date:d.get("due_date")||null,notes:nul(d.get("notes"))};if(!row.title)return msg("Informe o título do projeto.",1);const w=await ws();if(await run(id?sb.from("projects").update(row).eq("id",id):sb.from("projects").insert({...row,workspace_id:w}))){log(id?"Projeto atualizado: "+row.title:"Projeto criado: "+row.title,"project",id);dg.close();msg(id?"Projeto atualizado.":"Projeto criado.");A.projetos()}};
+async function ps(id,st){if(await run(sb.from("projects").update({status:st}).eq("id",id))){log("Status alterado para "+st,"project",id);msg("Status atualizado.")}A.projetos()}
+function pdel(id){ask("Excluir projeto","Esta ação não pode ser desfeita.",async()=>{if(await run(sb.from("projects").delete().eq("id",id))){log("Projeto excluído","project",id);dg.close();msg("Projeto excluído.");A.projetos()}})}
+
+/* ===== Conta ===== */
+V.configuracoes=()=>shell("configuracoes",head("Conta","Dados, assinatura e privacidade.")+`<div class="grid g3"><form class="card" id="fp"><h3 style="margin-bottom:12px">Perfil</h3><div class="fld"><label for="pn">Nome</label><input id="pn" name="pn" maxlength="120"></div><div class="fld"><label for="pe">E-mail</label><input id="pe" type="email" value="${esc(S?.user?.email)}" disabled></div><button class="btn">Salvar alterações</button></form><div class="card"><h3 style="margin-bottom:8px">Assinatura</h3><p class="mut">Nenhuma assinatura ativa. O pagamento ainda não está conectado a um provedor.</p><a class="btn" href="#precos">Ver planos</a></div><div class="card"><h3 style="margin-bottom:8px">Sessão e privacidade</h3><p class="mut">O canal de solicitações de privacidade (acesso, correção, exclusão) ainda não está conectado.</p><button class="btn" onclick="out()">Sair da conta</button></div></div>`);
+A.configuracoes=async()=>{const{data,error}=await sb.from("profiles").select("full_name").eq("id",S.user.id).maybeSingle();if(error)return msg(nice(error),1);document.getElementById("pn").value=data?.full_name||""};
+H.fp=async(f,d)=>{if(await run(sb.from("profiles").update({full_name:nul(d.get("pn"))}).eq("id",S.user.id)))msg("Perfil atualizado.")};
+
+/* ===== Núcleo ===== */
+document.addEventListener("submit",async e=>{const f=e.target,h=H[f.id];if(!h)return;e.preventDefault();if(!sb)return msg(window.supabase?"Preencha SUPABASE_URL e SUPABASE_ANON_KEY no início do arquivo.":"A biblioteca do Supabase não carregou. Verifique a internet ou bloqueadores e recarregue a página.",1);const b=f.querySelector("button:not([type])"),t=b&&b.textContent;b&&(b.disabled=true,b.textContent="Aguarde…");try{await Promise.race([h(f,new FormData(f)),new Promise((_,r)=>setTimeout(()=>r(new Error("O servidor demorou para responder. Verifique a conexão e tente de novo.")),20000))])}catch(x){console.error(x);msg(nice(x),1)}finally{b&&(b.disabled=false,b.textContent=t)}});
+async function go(){const h=(location.hash||"#home").slice(1),R=document.getElementById("root");
+ const k=V[h]?h:"home";
+ if(!ok&&PRIV.includes(k)){R.innerHTML=pub('<div class="auth"><h1 style="font-size:24px;margin-bottom:12px">Supabase não configurado</h1><div class="note">Para usar esta área, preencha SUPABASE_URL e SUPABASE_ANON_KEY em window.APP_CONFIG no início do arquivo e hospede o site. Use somente a chave anon pública, nunca a service role.</div><a class="btn" href="#home">Voltar ao início</a></div>');return}
+ if(ok&&!ready){R.innerHTML=ld;return}
+ if(PRIV.includes(k)&&!S){location.hash="login";return}
+ if((k=="login"||k=="cadastro")&&S){location.hash="dashboard";return}
+ R.innerHTML=V[k]();document.querySelectorAll("[data-brand]").forEach(e=>e.textContent=BRAND.name);document.title=BRAND.name;
+ if(h=="precos"){document.getElementById("precos")?.scrollIntoView()}else scrollTo(0,0);
+ if(A[k])A[k]()}
+addEventListener("hashchange",go);
+if(ok){sb.auth.onAuthStateChange((ev,s)=>{S=s;if(ev=="SIGNED_OUT"){WS=null;CL=[];PR=[]}if(ev=="PASSWORD_RECOVERY")location.hash="novasenha"});sb.auth.getSession().then(({data})=>{S=data.session}).catch(()=>{}).finally(()=>{ready=true;go()})}else go();
+</script>
+</body>
+</html>
